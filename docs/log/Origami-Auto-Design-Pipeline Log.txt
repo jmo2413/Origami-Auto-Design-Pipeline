@@ -1,0 +1,17 @@
+Origami-Auto-Design-Pipeline Log
+2026/12/15
+• Today, I hand-folded a Miura fold and tried to recreate it in ORIPA.
+• I got stuck because the crease pattern looked correct, but ORIPA couldn't fold it.
+• Using ORIPA helps me understand origami engineering terminology and concepts.
+2026/12/18
+• Today, I hand-folded a 4*4 Miura Fold with 60 degree on A4 paper and create a FOLD document to represent it.
+• I successfully run the document in ORIPA, although the document has a few errors that doesn’t follow the JSON standard.
+• It helps me understand JSON and FOLD, also some basic principles of origami.
+2026/12/19
+• Today, I write load fold_io that is able to read my fold document and print out the count of the graph
+• I successfully write the document and test_fold_io that verify the count. I got stuck with pytest but I figure it out.
+• It helps me understand JSON and FOLD, also how my project's fundamental logics look like.
+2026/12/20
+• Today, I added validate structure check into fold_io which includes the basic check of #of edges and are the edges within vertex range, usage and orientation of faces.
+• I found my previous fold document punch in the face vertices incorrectly which took me a while to locate the problem. I thought the code was the problem.
+• It helps me understand how python and numpy, also shows me how simulators work.
