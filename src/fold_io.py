@@ -117,6 +117,35 @@ def validate_structure(fold):
 
     return problems
             
+def incident_edges(fold):
+    edges = fold["edges_vertices"]
+    n_vertices = len(fold["vertices_coords"])
+
+    incident = {i: [] for i in range(n_vertices)}
+
+    for edge_id, (v1, v2) in enumerate(edges):
+        incident[v1].append(edge_id)
+        incident[v2].append(edge_id)
+
+    return incident
+
+def interior_vertices(fold):
+    incident = incident_edges(fold)
+    assignments = fold["edges_assignment"]
+
+    interior = []
+
+    for vertex_id, edge_ids in incident.items():
+        is_boundary = any(
+            assignments[edge_id] == "B"
+            for edge_id in edge_ids
+        )
+
+        if not is_boundary:
+            interior.append(vertex_id)
+
+    return interior
+
 if __name__ == "__main__":
     fold = load_fold("tests/data/miura_fold_4x4.fold")
     print(describe_fold(fold))

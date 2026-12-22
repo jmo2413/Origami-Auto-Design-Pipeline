@@ -1,0 +1,56 @@
+# Project Conventions
+
+## 1. Units
+- Length: millimeters (mm)
+- Angle: degrees (°)
+
+## 2. Angle Convention
+- Range: [0, 360)
+- Direction: counterclockwise (CCW)
+- Reference axis: positive x-axis (+x)
+
+## 3. Coordinate System
+- Positive x-direction: right
+- Positive y-direction: up
+- Vertex 0 is located at the bottom-left corner.
+- Vertex indexing formula: vertex_id = j * 5 + i
+- i increases from left to right.
+- j increases from bottom to top.
+
+## 4. Face Convention
+- Face vertices are ordered counterclockwise (CCW).
+- The starting vertex can be chosen arbitrarily.
+
+## 5. Fold Angle Convention
+- Valley fold (V): +180°
+- Mountain fold (M): -180°
+- Boundary edge (B): 0°
+
+## 6. Geometric Parameters
+- a = 60.62 mm (zigzag segment)
+- b = 74.25 mm (horizontal segment)
+- alpha = 60°
+
+## 7. Supported Edge Assignments
+Currently supported:
+- B: Boundary
+- M: Mountain
+- V: Valley
+
+Intentionally excluded for now:
+- F: Flat
+- U: Unassigned
+- C: Cut
+
+## 8. Numerical Tolerances
+- Angle tolerance: 0.01°
+- Length tolerance: 0.01mm
+
+These values will be determined after Step 3.
+
+## 9. Notes
+- The mountain/valley assignments (M/V) in this
+  crease pattern are globally mirrored relative
+  to the reference document's formulas.
+- This difference must be considered when
+  comparing results on Day 9.
