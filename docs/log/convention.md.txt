@@ -13,7 +13,7 @@
 - Positive x-direction: right
 - Positive y-direction: up
 - Vertex 0 is located at the bottom-left corner.
-- Vertex indexing formula: vertex_id = j * 5 + i
+- Vertex indexing formula（4*4）: vertex_id = j * 5 + i
 - i increases from left to right.
 - j increases from bottom to top.
 
@@ -54,3 +54,69 @@ These values will be determined after Step 3.
   to the reference document's formulas.
 - This difference must be considered when
   comparing results on Day 9.
+  
+## 10. Miura Generator Conventions
+
+### 10.1 Function Signature
+
+generate_miura(a, b, alpha_deg, M, N, mirror=False)
+
+### 10.2 Parameters
+
+- a: Zigzag segment length (mm).
+- b: Horizontal segment length (mm).
+- alpha_deg: Angle between the zigzag segment and the horizontal direction (degrees).
+- N: Number of columns.
+- M: Number of rows.
+- mirror: Whether to reverse mountain and valley assignments (default: False).
+
+### 10.3 Vertex Indexing
+
+- Vertices are represented by (i, j).
+- i ranges from 0 to N, increasing from left to right.
+- j ranges from 0 to M, increasing from bottom to top.
+- Vertex ID: vertex_id = j * (N + 1) + i.
+- The coordinate system follows the positive-y-up convention.
+
+### 10.4 Edge Ordering
+
+Edges are generated in the following order:
+
+1. Horizontal edges:
+   - Iterate j from 0 to M.
+   - For each row, iterate i from 0 to N-1.
+
+2. Zigzag edges:
+   - Iterate i from 0 to N.
+   - For each column, iterate j from 0 to M-1.
+
+Each edge stores its vertex IDs in ascending order.
+
+### 10.5 Mountain and Valley Assignments
+
+- Interior zigzag lines (i = 1 to N-1):
+  - Odd i: Mountain (M).
+  - Even i: Valley (V).
+
+- Interior horizontal edges (i, j):
+  - Even i + j: Mountain (M).
+  - Odd i + j: Valley (V).
+
+- All boundary edges are assigned B.
+
+### 10.6 Mirror Option
+
+- mirror=False: Use the default M/V assignment rules.
+- mirror=True: Swap all M and V assignments.
+- Boundary edges (B) remain unchanged.
+
+The mirror option is required because the existing A4
+Miura reference file uses globally reversed M/V assignments
+relative to the generator's default rules.
+
+### 10.7 Outer Boundary
+
+- Odd-numbered rows are shifted horizontally by a * cos(alpha_deg).
+- The generated pattern has a zigzag outer boundary.
+- Unlike the existing A4 reference file, the generated
+  pattern does not have a rectangular outer boundary.
