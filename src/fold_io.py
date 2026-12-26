@@ -146,6 +146,10 @@ def interior_vertices(fold):
 
     return interior
 
+def save_fold(fold, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(fold, f, indent=2)
+
 if __name__ == "__main__":
     fold = load_fold("tests/data/miura_fold_4x4.fold")
     print(describe_fold(fold))

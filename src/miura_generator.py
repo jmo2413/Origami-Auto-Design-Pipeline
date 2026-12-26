@@ -1,5 +1,7 @@
 import math
 from collections import Counter
+from src.fold_io import save_fold, validate_structure
+from src.viz import plot_cp
 
 def vertex_id(i, j, N):
     vertex_index = j*(N+1)+i
@@ -16,9 +18,9 @@ def build_vertices(a, b, alpha_deg, M, N):
         raise ValueError("b must be positive")
     if not (0 < alpha_deg < 90):
         raise ValueError("alpha_deg must be between 0 and 90(exclusive)")
-    if M < 1 or type(M) is not int:
+    if type(M) is not int or M < 1:
         raise ValueError("M must be a positive integer")
-    if N <= 0 or type(N) is not int:
+    if type(N) is not int or N < 1:
         raise ValueError("N must be a positive integer")
 
     alpha_rad = math.radians(alpha_deg)
@@ -37,9 +39,9 @@ def build_vertices(a, b, alpha_deg, M, N):
     return vertices
 
 def build_edges(M, N):
-    if M < 1 or type(M) is not int:
+    if type(M) is not int or M < 1:
         raise ValueError("M must be a positive integer")
-    if N < 1 or type(N) is not int:
+    if type(N) is not int or N < 1:
         raise ValueError("N must be a positive integer")
 
     edges = []
@@ -70,9 +72,9 @@ def build_edges(M, N):
     return edges
 
 def assign_mv(M,N, mirror = False):
-    if M < 1 or type(M) is not int:
+    if type(M) is not int or M < 1 :
         raise ValueError("M must be a positive integer")
-    if N < 1 or type(N) is not int:
+    if type(N) is not int or N < 1:
         raise ValueError("N must be a positive integer")
 
     assignments = []
@@ -126,6 +128,21 @@ def fold_angles(assignments):
             raise ValueError(f"Unsupported assignment: {assignment}")
     return angles
 
+def build_faces(M, N):
+    if type(M) is not int or M < 1:
+        raise ValueError("M must be a positive integer")
+    if type(N) is not int or N < 1:
+        raise ValueError("N must be a positive integer")
+    faces = []
+    for j in range(M):
+        for i in range(N):
+            v1 = vertex_id(i, j, N)
+            v2 = vertex_id(i + 1, j, N)
+            v3 = vertex_id(i + 1, j + 1, N)
+            v4 = vertex_id(i, j + 1, N)
+            faces.append([v1, v2, v3, v4])
+    return faces
+
 def generate_miura(a, b, alpha_deg, M, N, mirror=False):
 
     vertices = build_vertices(a, b, alpha_deg, M, N)
@@ -136,6 +153,8 @@ def generate_miura(a, b, alpha_deg, M, N, mirror=False):
 
     angles = fold_angles(assignments)
 
+    faces = build_faces(M, N)
+    
     fold = {
         "file_spec": 1.1,
         "file_creator": "Origami Auto Design Pipeline",
@@ -146,17 +165,22 @@ def generate_miura(a, b, alpha_deg, M, N, mirror=False):
         "vertices_coords": vertices,
         "edges_vertices": edges,
         "edges_assignment": assignments,
-        "edges_foldAngle": angles
+        "edges_foldAngle": angles,
+        "faces_vertices": faces
     }
 
     return fold
-print(
-    generate_miura(
-        52.5 / math.sin(math.radians(60)),
-        74.25,
-        60,
-        4,
-        4,
-        mirror=True
+
+if __name__ == "__main__":
+
+    fold = generate_miura(
+        a=30,
+        b=40,
+        alpha_deg=70,
+        M=4,
+        N=4
     )
-)
+
+    print("Vertex 5:", fold["vertices_coords"][5])
+
+    plot_cp(fold)

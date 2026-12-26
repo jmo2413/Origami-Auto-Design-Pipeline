@@ -27,9 +27,58 @@ def plot_cp(fold, labels=True, faces=True, save_path=None):
     else:
         plt.show()
 
+def export_pdf_1to1(fold, save_path):
+    coords = fold["vertices_coords"]
+
+    # A4 landscape: 297 × 210 mm
+    page_width = 297
+    page_height = 210
+
+    fig = plt.figure(
+        figsize=(page_width / 25.4, page_height / 25.4)
+    )
+
+    # Create axes covering the entire page
+    ax = fig.add_axes([0, 0, 1, 1])
+
+    # Set physical coordinate limits
+    ax.set_xlim(0, page_width)
+    ax.set_ylim(0, page_height)
+
+    # Preserve physical proportions
+    ax.set_aspect("equal")
+
+    # Draw crease lines
+    for (a, b), asg in zip(
+        fold["edges_vertices"],
+        fold["edges_assignment"]
+    ):
+        x1, y1 = coords[a]
+        x2, y2 = coords[b]
+
+        ax.plot(
+            [x1, x2],
+            [y1, y2],
+            color=COLORS[asg],
+            linewidth=0.5
+        )
+
+    # Hide axes
+    ax.axis("off")
+
+    # Export PDF
+    fig.savefig(save_path)
+    plt.close(fig)
+
 if __name__ == "__main__":
-    from fold_io import load_fold
 
-    fold = load_fold("tests/data/miura_fold_4x4.fold")
+    from src.fold_io import load_fold
 
-    plot_cp(fold)
+    fold = load_fold(
+        "tests/data/miura_fold_4x4.fold"
+    )
+
+    export_pdf_1to1(
+        fold,
+        "miura_A4_1to1.pdf"
+    )
